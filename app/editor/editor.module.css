@@ -1,0 +1,153 @@
+.root { display: flex; flex-direction: column; height: 100vh; background: var(--cream); overflow: hidden; }
+
+/* Header */
+.header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px; height: 52px; flex-shrink: 0;
+  background: var(--ink); color: var(--paper);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; }
+.logo span { color: var(--gold); }
+.filename { font-size: 0.8rem; color: rgba(255,255,255,0.4); border-left: 1px solid rgba(255,255,255,0.15); padding-left: 12px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status { font-size: 0.82rem; color: #86d6a8; }
+.creditBadge {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px; padding: 4px 12px; font-size: 0.82rem;
+}
+.creditNum { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; color: var(--gold); }
+.creditLabel { color: rgba(255,255,255,0.5); }
+.topUp { color: var(--gold); font-size: 0.75rem; border-left: 1px solid rgba(255,255,255,0.15); padding-left: 8px; transition: opacity 0.2s; }
+.topUp:hover { opacity: 0.7; }
+.downloadBtn {
+  background: var(--gold); color: var(--ink); border: none;
+  padding: 7px 18px; border-radius: 5px; font-weight: 600; font-size: 0.82rem;
+  white-space: nowrap; transition: opacity 0.2s; cursor: pointer;
+}
+.downloadBtn:hover { opacity: 0.85; }
+.downloadBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+.openBtn {
+  background: transparent; color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 5px;
+  padding: 6px 14px; font-size: 0.82rem; transition: border-color 0.2s, color 0.2s;
+}
+.openBtn:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+
+/* Workspace */
+.workspace { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+/* Toolbar */
+.toolbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 16px; background: var(--paper);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.toolGroup { display: flex; gap: 4px; }
+.toolBtn {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: transparent; border: 1px solid transparent;
+  border-radius: 6px; padding: 6px 10px; cursor: pointer; min-width: 48px;
+  font-size: 1rem; color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.toolBtn span { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.03em; text-transform: uppercase; }
+.toolBtn:hover { background: var(--cream); color: var(--ink); }
+.toolActive {
+  background: var(--cream) !important; color: var(--ink) !important;
+  border-color: var(--border-strong) !important;
+}
+.divider { width: 1px; height: 36px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
+.colorGroup { display: flex; align-items: center; gap: 5px; }
+.colorSwatch {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid var(--border-strong); cursor: pointer;
+  transition: transform 0.15s;
+}
+.colorSwatch:hover { transform: scale(1.15); }
+.colorActive { border-color: var(--gold) !important; transform: scale(1.2); box-shadow: 0 0 0 2px var(--gold-light); }
+.fontSizeGroup { display: flex; align-items: center; gap: 8px; }
+.toolLabel { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.slider { width: 80px; }
+.iconBtn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); padding: 6px 12px; border-radius: 5px;
+  font-size: 0.8rem; cursor: pointer; transition: background 0.15s;
+}
+.iconBtn:hover { background: var(--cream); color: var(--ink); }
+.deleteBtn {
+  background: transparent; border: 1px solid rgba(193,68,14,0.3);
+  color: var(--rust); padding: 6px 12px; border-radius: 5px;
+  font-size: 0.8rem; cursor: pointer; transition: background 0.15s;
+}
+.deleteBtn:hover { background: rgba(193,68,14,0.08); }
+
+/* Canvas area */
+.canvasArea { flex: 1; overflow: auto; display: flex; flex-direction: column; align-items: center; }
+
+.dropZone {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem; cursor: pointer; width: 100%; padding: 4rem;
+}
+.dropIcon { font-size: 3rem; color: var(--muted); opacity: 0.4; }
+.dropZone h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.3px; }
+.dropZone p { color: var(--muted); font-size: 0.9rem; text-align: center; max-width: 360px; line-height: 1.65; }
+.dropCta {
+  margin-top: 0.5rem; background: var(--ink); color: var(--paper);
+  padding: 11px 28px; border-radius: 6px; font-weight: 500; font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+.dropZone:hover .dropCta { opacity: 0.8; }
+
+.canvasWrapper { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0 0 48px; }
+.pageControls {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 16px; font-size: 0.85rem; width: 100%;
+  background: var(--paper); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 5; justify-content: center;
+}
+.pageBtn {
+  background: var(--paper); border: 1px solid var(--border-strong);
+  color: var(--ink); padding: 4px 10px; border-radius: 4px;
+  font-size: 0.85rem; cursor: pointer; transition: background 0.15s;
+}
+.pageBtn:hover { background: var(--cream); }
+.pageBtn:disabled { opacity: 0.3; cursor: not-allowed; }
+.pageDivider { width: 1px; height: 20px; background: var(--border); }
+
+.pdfContainer { position: relative; margin: 24px auto; box-shadow: 0 4px 40px rgba(0,0,0,0.15); }
+.pdfCanvas { display: block; }
+.overlayCanvas { position: absolute; top: 0; left: 0; }
+.textInput {
+  position: absolute; background: transparent; border: 1px dashed var(--gold);
+  outline: none; min-width: 80px; padding: 2px 4px;
+  font-family: 'Playfair Display', Georgia, serif;
+  z-index: 10;
+}
+
+/* Credit modal */
+.modalOverlay {
+  position: fixed; inset: 0; background: rgba(10,9,8,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; backdrop-filter: blur(4px);
+}
+.modal {
+  background: var(--paper); border-radius: 12px;
+  padding: 3rem 2.5rem; max-width: 420px; width: 90%;
+  text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+}
+.modalIcon { font-size: 2.5rem; color: var(--muted); }
+.modal h2 { font-size: 1.5rem; font-weight: 700; }
+.modal p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+.modalCta {
+  display: inline-block; background: var(--ink); color: var(--paper);
+  padding: 11px 32px; border-radius: 6px; font-weight: 500;
+  transition: opacity 0.2s; margin-top: 0.5rem;
+}
+.modalCta:hover { opacity: 0.8; }
+.modalClose {
+  background: none; border: none; color: var(--muted);
+  font-size: 0.85rem; cursor: pointer; text-decoration: underline;
+}

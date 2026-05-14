@@ -1,0 +1,94 @@
+.root { min-height: 100vh; background: var(--paper); }
+
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 5%; border-bottom: 1px solid var(--border);
+  background: var(--paper); position: sticky; top: 0; z-index: 10;
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+.logo span { color: var(--gold); }
+.navLinks { display: flex; gap: 2rem; font-size: 0.9rem; color: var(--muted); }
+.navLinks a:hover { color: var(--ink); }
+
+.content { max-width: 860px; margin: 0 auto; padding: 4rem 5%; }
+
+.successBanner {
+  background: rgba(74,103,65,0.08);
+  border: 1px solid rgba(74,103,65,0.25);
+  color: var(--sage); font-weight: 500;
+  padding: 14px 20px; border-radius: 8px;
+  margin-bottom: 2.5rem; font-size: 0.95rem;
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; margin-bottom: 2.5rem;
+  letter-spacing: -0.5px;
+}
+
+.statsGrid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-bottom: 2.5rem;
+}
+.statCard {
+  background: #fff; border: 1px solid var(--border-strong);
+  border-radius: 10px; padding: 1.75rem 1.5rem;
+  display: flex; flex-direction: column; gap: 0.35rem;
+}
+.statNum {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; font-weight: 700; color: var(--ink); line-height: 1;
+}
+.statLabel { font-weight: 500; font-size: 0.9rem; }
+.statSub { font-size: 0.78rem; color: var(--muted); }
+
+.actions { display: flex; gap: 1rem; margin-bottom: 3rem; }
+
+.btnPrimary {
+  display: inline-block;
+  background: var(--ink); color: var(--paper);
+  padding: 12px 28px; border-radius: 6px;
+  font-weight: 500; font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+.btnPrimary:hover { opacity: 0.8; }
+.btnSecondary {
+  display: inline-block;
+  border: 1px solid var(--border-strong);
+  color: var(--ink); padding: 12px 28px; border-radius: 6px;
+  font-weight: 500; font-size: 0.95rem;
+  transition: background 0.2s;
+}
+.btnSecondary:hover { background: var(--cream); }
+
+.emptyState {
+  background: var(--cream); border-radius: 12px;
+  padding: 3rem; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  margin-bottom: 3rem;
+}
+.emptyIcon { font-size: 2.5rem; color: var(--muted); }
+.emptyState h3 { font-size: 1.3rem; }
+.emptyState p { color: var(--muted); font-size: 0.9rem; max-width: 300px; }
+
+.howSection { margin-top: 4rem; }
+.howSection h2 { font-size: 1.4rem; margin-bottom: 1.5rem; }
+.howGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.howCard {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px; display: flex; flex-direction: column; gap: 0.5rem;
+}
+.howCard h4 { font-size: 0.95rem; font-weight: 600; }
+.howCard p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+.footer {
+  border-top: 1px solid var(--border); padding: 2rem 5%;
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--muted); font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .statsGrid, .howGrid { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; }
+}
